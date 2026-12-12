@@ -9,6 +9,7 @@ import java.util.List;
  * @param <V> The type of the graph.
  */
 public class FriendsGraph<V> implements Graph<V> {
+
     /*** ArrayList containing all vertices from the graph **/
     protected List<V> vertices = new ArrayList<>();
 
@@ -17,8 +18,15 @@ public class FriendsGraph<V> implements Graph<V> {
 
 
     /*** No args constructor **/
-    public FriendsGraph () { }
+    public FriendsGraph () {
+        // empty body
+    }
 
+    /**
+     * Overloaded constructor with arg, that create vertices only using array of objects.
+     *
+     * @param vertices An array of objects.
+     */
     public FriendsGraph (V[] vertices) {
         for (int i = 0; i < vertices.length; i++) {
             addVertex(vertices[i]); // Add the vertices
@@ -26,7 +34,7 @@ public class FriendsGraph<V> implements Graph<V> {
     }
 
     /**
-     * Overload constructor with args.
+     * Overload constructor with args, that create vertices only using list of objects.
      *
      * @param vertices A list of vertices to add in the graph.
      */
@@ -37,7 +45,7 @@ public class FriendsGraph<V> implements Graph<V> {
     }
 
     /**
-     * Overloaded constructor with args.
+     * Overloaded constructor with args, that create vertices and edges using array of objects and 2D array.
      *
      * @param vertices The vertices to add to the graph.
      * @param edges A two dimension dynamic array of edges to make relation between
@@ -50,15 +58,29 @@ public class FriendsGraph<V> implements Graph<V> {
         createAdjacencyLists(edges, vertices.length);
     }
 
+    /**
+     * Overloaded constructor with args. <br>
+     * Create vertices and edges using list of objects and 2D array.
+     *
+     * @param vertices The vertices list.
+     * @param edges 2D array that contains all edges.
+     */
+    public FriendsGraph(List<V> vertices, int[][] edges) {
+        for (int i = 0; i < vertices.size(); i++) {
+            addVertex(vertices.get(i));
+        }
+        createAdjacencyLists(edges, vertices.size());
+    }
+
 
     /**
      * Helper method to create adjacent.
      *
-     * @param relastionships A two dimension dynamic array of edges to make relation between
+     * @param relationships A two dimension dynamic array of edges to make relation between
      *                      vertices.
      * @param numberOfVertices the number of vertices.
      */
-    private void createAdjacencyLists(int[][] relastionships, int numberOfVertices) {
+    private void createAdjacencyLists(int[][] relationships, int numberOfVertices) {
         for (int i = 0; i < relationships.length; i++) {
             addRelationship(relationships[i][0], relationships[i][1]);
         }
@@ -117,7 +139,13 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public List<Integer> getFriends(int index) {
-        return List.of();
+        // Create a List of integer value to store all friend found
+        List<Integer> result = new ArrayList<>();
+        // Walk through the list to get vertex friend
+        for (Relationship e : friends.get(index)) {
+            result.add(e.target);    // Add each found to the result arraylist
+        }
+        return result;
     }
 
     /**
@@ -128,7 +156,7 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public int getDegree(int v) {
-        return 0;
+        return friends.get(v).size();
     }
 
     /**
@@ -136,7 +164,13 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public void printRelationships() {
-
+        for (int u = 0; u < friends.size(); u++) {
+            System.out.print(getVertex(u) + " (" + u + "): ");
+            for (Relationship e : friends.get(u)) {
+                System.out.print("(" + getVertex(e.source) + ", " + getVertex(e.target) + ") ");
+            }
+            System.out.println();
+        }
     }
 
     /**
@@ -167,7 +201,7 @@ public class FriendsGraph<V> implements Graph<V> {
     }
 
     /**
-     * Overloaded addRelationship method.
+     * Overloaded addRelationship method. <br>
      * Method that inserts a relationship using a Relationship object.
      *
      * @param e The relationship to add.
@@ -176,7 +210,19 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public boolean addRelationship(Relationship e) {
-        return false;
+        // Check for a negative value or out of range value
+        if (e.source < 0 || e.source > getSize() - 1) {
+            throw new IllegalArgumentException("No such index: " + e.source);
+        }
+        if (e.target < 0 || e.target > getSize() - 1) {
+            throw new IllegalArgumentException("No such index: " + e.target);
+        }
+        if (!friends.get(e.source).contains(e)) {
+            friends.get(e.source).add(e);
+            return true;
+        } else {
+            return false;
+        }
     }
 
     /**
@@ -189,8 +235,8 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public boolean addRelationship(int u, int v) {
-
-        return false;
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addRelationship'");
     }
 
     /**
@@ -201,7 +247,8 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public boolean remove(V vertex) {
-        return false;
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'remove'");
     }
 
     /**
@@ -214,7 +261,8 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public boolean remove(int u, int v) {
-        return false;
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'remove'");
     }
 
     /**
@@ -226,7 +274,8 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public boolean remove(Relationship e) {
-        return false;
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'remove'");
     }
 
     /**
@@ -238,8 +287,38 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public FriendsGraph<V>.SearchTree dfs(V v) {
-        return null;
+        List<Integer> searchOrder = new ArrayList<>();
+        int[] parent = new int[vertices.size()];
+        for (int i = 0; i < parent.length; i++) {
+            parent[i] = -1;
+        }
+        boolean[] isVisited = new boolean[vertices.size()];
+        dfs(getIndex(v), parent, searchOrder, isVisited);
+        return new SearchTree(getIndex(v), parent, searchOrder);
     }
+
+    // Depth First Search
+
+    /**
+     *
+     *
+     * @param v
+     * @param parent
+     * @param searchOrder
+     * @param isVisited
+     */
+    private void dfs(int v, int[] parent, List<Integer> searchOrder, boolean[] isVisited) {
+        searchOrder.add(v);
+        isVisited[v] = true;
+        for (Relationship e : friends.get(v)) {
+            if (!isVisited[e.target]) {
+                parent[e.target] = v;
+                dfs(e.target, parent, searchOrder, isVisited);
+            }
+        }
+    }
+
+
 
     /**
      * Method that performs a Breadth-First Search (BFS)
@@ -250,7 +329,27 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public FriendsGraph<V>.SearchTree bfs(V v) {
-        return null;
+        List<Integer> searchOrder = new ArrayList<>();
+        int[] parent = new int[vertices.size()];
+        for (int i = 0; i < parent.length; i++) {
+            parent[i] = -1;
+        }
+        java.util.LinkedList<Integer> queue = new java.util.LinkedList<>();
+        boolean[] isVisited = new boolean[vertices.size()];
+        queue.offer(getIndex(v));
+        isVisited[getIndex(v)] = true;
+        while (!queue.isEmpty()) {
+            int u = queue.poll();
+            searchOrder.add(u);
+            for (Relationship e : friends.get(u)) {
+                if (!isVisited[e.target]) {
+                    queue.offer(e.target);
+                    parent[e.target] = u;
+                    isVisited[e.target] = true;
+                }
+            }
+        }
+        return new SearchTree(getIndex(v), parent, searchOrder);
     }
 
 

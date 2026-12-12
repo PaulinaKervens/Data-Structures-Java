@@ -1,0 +1,370 @@
+package GraphProject.src;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * FriendGraph class that represent a graph.
+ *
+ * @param <V> The type of the graph.
+ */
+public class FriendsGraph<V> implements Graph<V> {
+    /*** ArrayList containing all vertices from the graph **/
+    protected List<V> vertices = new ArrayList<>();
+
+    /*** ArrayList containing all friend (relationship) from the graph **/
+    protected List<List<Relationship>> friends = new ArrayList<>();
+
+
+    /*** No args constructor **/
+    public FriendsGraph () { }
+
+    public FriendsGraph (V[] vertices) {
+        for (int i = 0; i < vertices.length; i++) {
+            addVertex(vertices[i]); // Add the vertices
+        }
+    }
+
+    /**
+     * Overload constructor with args.
+     *
+     * @param vertices A list of vertices to add in the graph.
+     */
+    public FriendsGraph (List<V> vertices) {
+        for (int i = 0; i < vertices.size(); i++) {
+            addVertex(vertices.get(i));  // Add the vertices
+        }
+    }
+
+    /**
+     * Overloaded constructor with args.
+     *
+     * @param vertices The vertices to add to the graph.
+     * @param edges A two dimension dynamic array of edges to make relation between
+     *              vertices.
+     */
+    public FriendsGraph (V[] vertices, int[][] edges) {
+        for (int i = 0; i < vertices.length; i++) {
+            addVertex(vertices[i]);
+        }
+        createAdjacencyLists(edges, vertices.length);
+    }
+
+
+    /**
+     * Helper method to create adjacent.
+     *
+     * @param relastionships A two dimension dynamic array of edges to make relation between
+     *                      vertices.
+     * @param numberOfVertices the number of vertices.
+     */
+    private void createAdjacencyLists(int[][] relastionships, int numberOfVertices) {
+        for (int i = 0; i < relationships.length; i++) {
+            addRelationship(relationships[i][0], relationships[i][1]);
+        }
+    }
+
+
+    /**
+     * Method that retrieves the size of the graph.
+     *
+     * @return an integer representing the number of vertices.
+     */
+    @Override
+    public int getSize() {
+        return vertices.size();
+    }
+
+    /**
+     * Method that retrieves all vertices from the graph.
+     *
+     * @return a list containing all vertices.
+     */
+    @Override
+    public List<V> getVertices() {
+        return vertices;
+    }
+
+    /**
+     * Method that retrieves a vertex using its index.
+     *
+     * @param index The index of the vertex to retrieve.
+     * @return the vertex at the specified index.
+     */
+    @Override
+    public V getVertex(int index) {
+        return vertices.get(index);
+    }
+
+    /**
+     * Method that retrieves the index of a specific vertex.
+     *
+     * @param v The target vertex whose index needs to be found.
+     * @return the index of the vertex if found; otherwise, -1.
+     */
+    @Override
+    public int getIndex(V v) {
+        return vertices.indexOf(v);
+    }
+
+    /**
+     * Method that retrieves all friends (connected vertices)
+     * of a vertex using its index.
+     *
+     * @param index The index of the vertex whose friends are needed.
+     * @return a list of integers representing the indexes of
+     * all vertices connected to the specified vertex.
+     */
+    @Override
+    public List<Integer> getFriends(int index) {
+        return List.of();
+    }
+
+    /**
+     * Method that retrieves the degree of a vertex.
+     *
+     * @param v The index of the vertex whose degree needs to be found.
+     * @return the degree of the vertex if found; otherwise, -1.
+     */
+    @Override
+    public int getDegree(int v) {
+        return 0;
+    }
+
+    /**
+     * Method that prints all relationships between vertices.
+     */
+    @Override
+    public void printRelationships() {
+
+    }
+
+    /**
+     * Method that clears the graph by removing all its vertices
+     * and relationships.
+     */
+    @Override
+    public void clear() {
+        vertices.clear();       // clear the vertices ArrayList
+        friends.clear();        // Clear the relationship Arraylist
+    }
+
+    /**
+     * Method that inserts a vertex into the graph.
+     *
+     * @param vertex The vertex to insert into the graph.
+     * @return true if the vertex was successfully inserted;
+     * otherwise, false.
+     */
+    @Override
+    public boolean addVertex(V vertex) {
+        if (!vertices.contains(vertex)) {
+            vertices.add(vertex);
+            friends.add(new ArrayList<Relationship>());
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Overloaded addRelationship method.
+     * Method that inserts a relationship using a Relationship object.
+     *
+     * @param e The relationship to add.
+     * @return true if the relationship was successfully added;
+     * otherwise, false.
+     */
+    @Override
+    public boolean addRelationship(Relationship e) {
+        return false;
+    }
+
+    /**
+     * Method that adds a relationship between two vertices.
+     *
+     * @param u The index of the first vertex.
+     * @param v The index of the second vertex.
+     * @return true if the relationship was successfully created;
+     * otherwise, false.
+     */
+    @Override
+    public boolean addRelationship(int u, int v) {
+
+        return false;
+    }
+
+    /**
+     * Method that removes a specific vertex from the graph.
+     *
+     * @param vertex The target vertex to remove, if it exists.
+     * @return true if the vertex was successfully removed; otherwise, false.
+     */
+    @Override
+    public boolean remove(V vertex) {
+        return false;
+    }
+
+    /**
+     * Overloaded remove method.
+     * Method that removes a relationship between two vertices.
+     *
+     * @param u The index of the first vertex.
+     * @param v The index of the second vertex.
+     * @return true if the relationship was successfully removed; otherwise, false.
+     */
+    @Override
+    public boolean remove(int u, int v) {
+        return false;
+    }
+
+    /**
+     * Overloaded remove method.
+     * Method that removes a relationship using a Relationship object.
+     *
+     * @param e The relationship to remove.
+     * @return true if the relationship was successfully removed; otherwise, false.
+     */
+    @Override
+    public boolean remove(Relationship e) {
+        return false;
+    }
+
+    /**
+     * Method that performs a Depth-First Search (DFS)
+     * starting from the specified vertex.
+     *
+     * @param v The vertex where the search begins.
+     * @return a SearchTree containing the DFS traversal results.
+     */
+    @Override
+    public FriendsGraph<V>.SearchTree dfs(V v) {
+        return null;
+    }
+
+    /**
+     * Method that performs a Breadth-First Search (BFS)
+     * starting from the specified vertex.
+     *
+     * @param v The vertex where the search begins.
+     * @return a SearchTree containing the BFS traversal results.
+     */
+    @Override
+    public FriendsGraph<V>.SearchTree bfs(V v) {
+        return null;
+    }
+
+
+    /**
+     * Inner class search Tree.
+     */
+    class SearchTree {
+        public int root;
+        public int[] parent;
+        private List<Integer> searchOrder;
+
+        /**
+         * Args constructor.
+         *
+         * @param root Where to start the graph search.
+         * @param parent
+         * @param searchOrder The list to make the search on.
+         */
+        public SearchTree (int root, int[] parent, List<Integer> searchOrder) {
+            this.root = root;
+            this.parent = parent;
+            this.searchOrder = searchOrder;
+        }
+
+        /**
+         * Method that print the path.
+         *
+         * @param index the index to start printing.
+         */
+        public void printPath (int index) {
+            // Get the path list
+            List<V> path = getPath(index);
+            System.out.println("A path from " + vertices.get(root) + " to " + vertices.get(index) + ": ");
+
+            // Read each path to print out
+            for (int i = path.size() - 1; i >= 0; i--) {
+                System.out.println(path.get(i) + " ");
+            }
+        }
+
+        /**
+         * Method that print the tree.
+         */
+        public void printTree() {
+            System.out.println("Root is : " + vertices.get(root));
+            System.out.println("Edges: ");
+
+            // Read the three
+            for (int i = 0; i < parent.length; i++) {
+                if (parent[i] != -1) {
+                    System.out.print("(" + vertices.get(parent[i]) + ", " + vertices.get(i) + ") ");
+                }
+            }
+            System.out.println(); // Jump next line
+        }
+
+        /**
+         *
+         *
+         * @param index
+         * @return
+         */
+        public List<V> getPath (int index) {
+            // Get an ArrayList to save the path.
+            ArrayList<V> path = new ArrayList<>();
+
+            // Read the path until getting out
+            do {
+                // Add each vertice found in the path ArrayList
+                path.add(vertices.get(index));
+                // Re-assign index to point the current element
+                index = parent[index];
+            } while (index != - 1);
+
+            // Return the path
+            return path;
+        }
+
+        /**
+         * Method that retrieve the root value.
+         *
+         * @return integer value represent the root.
+         */
+        public int getRoot () {
+            return root;
+        }
+
+        /**
+         * Method that get the parent of a vertices.
+         *
+         * @param vertice the vertices to retrieve the parent.
+         * @return An integer value represented the vertice parent.
+         */
+        public int getParent(int vertice) {
+            return parent[vertice];
+        }
+
+        /**
+         * Method that retrieve the search order elements.
+         *
+         * @return elements of the searchOrder list.
+         */
+        public List<Integer> getSearchOrder() {
+            return searchOrder;
+        }
+
+        /**
+         * Method that retrieve the size of searchOrder list as number of vertices found.
+         *
+         * @return Size of searchOrder list.
+         */
+        public int getNumberOfVerticesFound () {
+            return searchOrder.size();
+        }
+    }
+
+}

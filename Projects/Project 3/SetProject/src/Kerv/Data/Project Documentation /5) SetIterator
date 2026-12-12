@@ -32,4 +32,5 @@ Methods
 
 Purpose
 -------------------------------------------------------------------------------------------
-The purpose of this class is to provide sequential access to the elements stored in the set. It allows `ArraySet` to support iteration through an enhanced for-loop without exposing the internal array directly.
+The purpose of this class is to provide sequential access to the elements stored in the set. It allows `ArraySet` to support iteration through an enhanced
+for-loop without exposing the internal array directly.

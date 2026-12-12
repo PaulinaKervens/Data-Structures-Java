@@ -29,7 +29,6 @@ public class Main {
      * @throws FileNotFoundException File exception if file is not found.
      */
      static void main(String[] args) throws FileNotFoundException {
-
         // Create an object
         Main m = new Main();
 
@@ -44,10 +43,10 @@ public class Main {
      * @param data Student records extracted from the file.
      */
     public void runner(String[] data) {
-        ArraySet<Student> students = new ArraySet<>();
-        int id;
-        double gpa;
-        String name;
+        ArraySet<Student> students = new ArraySet<>();  // Array that store non-duplicate student info
+        int id;         // For a student id
+        double gpa;     // For a student gpa
+        String name;    // For a student first and last name
 
         // Read the data array
         for (int index = 0; index < data.length; index++) {

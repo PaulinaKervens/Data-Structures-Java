@@ -45,7 +45,7 @@ public class DoubleLinkedList<T> implements DoubleLinkedListInterface<T> {
     public DoubleLinkedList() {
         this.head = null;
         this.itemCount = 0;
-        this.fingers = new Finger[2];   // Allocate a fingers array with a default capacity of 2
+        this.fingers = new Finger[2];   // Allocate a fingers array with a default capacity of
     }
 
     /**
@@ -461,8 +461,8 @@ public class DoubleLinkedList<T> implements DoubleLinkedListInterface<T> {
      * Helper method that distribute finger evenly across the list.<br>
      * Formular used : position = 1 + round ( i(n-1)/ f - 1 ) <br>
      * Where :
-     *         i = current finger index, starting at 0
-     *         n = list length
+     *         i = current finger index, starting at 0,
+     *         n = list length,
      *         f = number of fingers
      *
      * @param numberOfFingers Number of finger to update

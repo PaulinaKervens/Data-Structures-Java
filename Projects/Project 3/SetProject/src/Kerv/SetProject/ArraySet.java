@@ -1,10 +1,12 @@
 package Kerv.SetProject;
 
 import java.util.Iterator;
+import java.util.Objects;
 
 /**
+ * Array class type generic that store non-duplicate data.
  *
- * @param <E>
+ * @param <E> The Array type (Integer, String, Boolean, Object).
  * @author Kerv Paulina
  * @since Mon, Nov 23 2026
  */
@@ -41,6 +43,8 @@ public class ArraySet<E extends Comparable<E>> extends AbstractSet<E> {
         // Check for null and if the Set already have the element for duplicate element
         if (element == null || contains(element))
             return false;
+
+        Objects.requireNonNull(element);
 
         // Expand array if necessary.
         if (count == capacity)
@@ -104,6 +108,7 @@ public class ArraySet<E extends Comparable<E>> extends AbstractSet<E> {
     public boolean remove(E element) {
         // Return false if the set is empty or the element is null
         if (isEmpty() || element == null) return false;
+        Objects.requireNonNull(element);
 
         // Find the element's index
         int elementIndex = getIndexOf(element);
@@ -133,6 +138,9 @@ public class ArraySet<E extends Comparable<E>> extends AbstractSet<E> {
      * @return the index of {@code element} if found, or {@code -1} if not present
      */
     private int getIndexOf(E element) {
+        // Check
+        Objects.requireNonNull(element);
+
         // Scan only populated slots (0 through count - 1) for a match
         for (int index = 0; index < count; index++)
             // Return the index as soon as a matching element is found
@@ -208,10 +216,12 @@ public class ArraySet<E extends Comparable<E>> extends AbstractSet<E> {
         Iterator<E> iterator = iterator();
         StringBuilder result = new StringBuilder();
 
+        // Work through the array as long we have data left
         while (iterator.hasNext()) {
-            result.append(iterator.next());
-            if (iterator.hasNext()) result.append('\n');
+            result.append(iterator.next()); // append the next data to the StringBuilder
+            if (iterator.hasNext()) result.append('\n'); // If there's more value jump to the next line
         }
+
         return result.toString();
     }
 

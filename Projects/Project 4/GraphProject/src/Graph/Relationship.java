@@ -1,4 +1,4 @@
-package GraphProject.src;
+package GraphProject.src.Graph;
 
 import java.util.Objects;
 
@@ -7,6 +7,7 @@ import java.util.Objects;
  * from source vertex {@code u} to target vertex {@code v}.
  */
 public class Relationship implements Comparable<Relationship> {
+
     /** Source vertex of the directed relationship. */
     public int source;
 
@@ -14,7 +15,8 @@ public class Relationship implements Comparable<Relationship> {
     public int target;
 
     /**
-     * Constructs a directed relationship from vertex {@code u} to vertex {@code v}.
+     * Args constructs a directed relationship from vertex
+     * {@code source} to vertex {@code target}.
      *
      * @param source the source vertex
      * @param target the target vertex
@@ -25,8 +27,8 @@ public class Relationship implements Comparable<Relationship> {
     }
 
     /**
-     * Checks whether this relationship touches the given vertex as either its
-     * source or target endpoint.
+     * Method that checks whether this relationship touches the
+     * given vertex as either its source or target endpoint.
      *
      * @param target the vertex to check.
      * @return {@code true} if {@code v} matches {@code u} or {@code this.v};
@@ -40,8 +42,8 @@ public class Relationship implements Comparable<Relationship> {
      * Checks whether both endpoints of the given relationship are present
      * anywhere among the endpoints of this relationship.
      *
-     * @param e the relationship whose endpoints are checked
-     * @return {@code true} if both endpoints of {@code e} are contained in this
+     * @param element the relationship whose endpoints are checked
+     * @return {@code true} if both endpoints of {@code element} are contained in this
      *         relationship; {@code false} otherwise
      */
     public boolean contains(Relationship element) {
@@ -51,20 +53,20 @@ public class Relationship implements Comparable<Relationship> {
 
     /**
      * Compares this directed relationship to another lexicographically by source
-     * vertex {@code u} first, and then by target vertex {@code v}.
+     * vertex {@code source} first, and then by target vertex {@code target}.
      *
-     * @param e the other relationship to compare against
+     * @param element the other relationship to compare against
      * @return a negative integer, zero, or a positive integer as this
      *         relationship is less than, equal to, or greater than {@code e}
      */
     @Override
-    public int compareTo(Relationship e) {
-        Objects.requireNonNull(e, "Relationship must not be null");
-        int sourceComparison = Integer.compare(this.source, e.source);
+    public int compareTo(Relationship element) {
+        Objects.requireNonNull(element, "Relationship must not be null");
+        int sourceComparison = Integer.compare(this.source, element.source);
         if (sourceComparison != 0) {
             return sourceComparison;
         }
-        return Integer.compare(this.target, e.target);
+        return Integer.compare(this.target, element.target);
     }
 
     /**

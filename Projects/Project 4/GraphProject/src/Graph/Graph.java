@@ -1,14 +1,6 @@
-package GraphProject.src;
+package GraphProject.src.Graph;
 
 import java.util.List;
-
-/** *****************************************
- * @Author      : Ali Azhari
- * @Created On  : Sun December, 01 2026
- * @File        : Graph.java
- * @Description : Defines the contract for
- *                implementing a graph.
- * *****************************************/
 
 /**
  * Graph interface presents the contract for creating a graph class.

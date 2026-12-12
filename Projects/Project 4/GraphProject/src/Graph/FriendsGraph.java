@@ -1,4 +1,4 @@
-package GraphProject.src;
+package GraphProject.src.Graph;
 
 import java.util.ArrayList;
 import java.util.List;

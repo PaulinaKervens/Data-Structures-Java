@@ -5,6 +5,7 @@ import java.util.Objects;
 /**
  * Class that represents a directed relationship (edge)
  * from source vertex {@code u} to target vertex {@code v}.
+ * Represents a connection between two vertex indexes.
  */
 public class Relationship implements Comparable<Relationship> {
 

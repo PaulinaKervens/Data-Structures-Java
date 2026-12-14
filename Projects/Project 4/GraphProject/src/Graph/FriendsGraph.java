@@ -2,9 +2,11 @@ package GraphProject.src.Graph;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * FriendGraph class that represent a graph.
+ * Stores vertices and their relationships; implements graph operations and traversal.
  *
  * @param <V> The type of the graph.
  */
@@ -235,8 +237,10 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public boolean addRelationship(int u, int v) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addRelationship'");
+        // Create a relationship object
+        Relationship relationship = new Relationship(u, v);
+        // return the addRelationship method that will add the relationship object created.
+        return addRelationship(relationship);
     }
 
     /**
@@ -247,35 +251,73 @@ public class FriendsGraph<V> implements Graph<V> {
      */
     @Override
     public boolean remove(V vertex) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'remove'");
+        Objects.requireNonNull(vertex, "The object must not be null....");
+        // Get the element index
+        int index = getIndex(vertex);
+
+        // check if the index exist
+        if (index == -1) {
+            return false;
+        }
+
+        // Remove the vertex and all relationships of that vertex
+        vertices.remove(index);
+        friends.remove(index);
+
+        for (List<Relationship> relationships : friends) {
+            relationships.removeIf(e -> e.target == index);
+            for (Relationship e : relationships) {
+                if (e.source > index) {
+                    e.source--;
+                }
+                if (e.target > index) {
+                    e.target--;
+                }
+            }
+        }
+
+        return true;
     }
 
     /**
      * Overloaded remove method.
      * Method that removes a relationship between two vertices.
      *
-     * @param u The index of the first vertex.
-     * @param v The index of the second vertex.
+     * @param source The index of the first vertex.
+     * @param target The index of the second vertex.
      * @return true if the relationship was successfully removed; otherwise, false.
      */
     @Override
-    public boolean remove(int u, int v) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'remove'");
+    public boolean remove(int source, int target) {
+        if (source < 0 || source >= getSize()) throw new IllegalArgumentException("No such index: " + source + "for the source.");
+        if (target < 0 || target >= getSize()) throw new IllegalArgumentException("No such index: " + target + "for the target.");
+
+        List<Relationship> relationships = friends.get(source);
+
+        for (int i = 0; i < relationships.size(); i++) {
+            if (relationships.get(i).target == target) {
+                relationships.remove(i);
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /**
      * Overloaded remove method.
      * Method that removes a relationship using a Relationship object.
      *
-     * @param e The relationship to remove.
+     * @param element The relationship to remove.
      * @return true if the relationship was successfully removed; otherwise, false.
      */
     @Override
-    public boolean remove(Relationship e) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'remove'");
+    public boolean remove(Relationship element) {
+        // Check the object
+        Objects.requireNonNull(element, "Relationship must not be null");
+
+        // Call the method remove by index
+        return remove(element.source, element.target);
     }
 
     /**
@@ -300,12 +342,13 @@ public class FriendsGraph<V> implements Graph<V> {
     // Depth First Search
 
     /**
+     * Method that performs a Depth-First Search by exploring a path as deeply
+     * as possible before going back to explore another path.
      *
-     *
-     * @param v
-     * @param parent
-     * @param searchOrder
-     * @param isVisited
+     * @param v The index of the current vertex.
+     * @param parent An array that stores the parent of each visited vertex.
+     * @param searchOrder A list that stores the order in which vertices are visited.
+     * @param isVisited A boolean array that tracks which vertices have been visited.
      */
     private void dfs(int v, int[] parent, List<Integer> searchOrder, boolean[] isVisited) {
         searchOrder.add(v);

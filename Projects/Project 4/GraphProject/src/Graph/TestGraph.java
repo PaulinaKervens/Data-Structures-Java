@@ -6,10 +6,15 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+
+/**
+ * Main class to test the program.
+ * Reads files, prepares data, and tests the graph.
+ */
 public class TestGraph {
 
-    private static final String relationshipFilename = "Relationships.txt";
-    private static final String studentsFilename = "students.csv";
+    private static final String relationshipFilename = "Projects/Project 4/GraphProject/src/data/relationships.txt";
+    private static final String studentsFilename = "Projects/Project 4/GraphProject/src/data/students.csv";
 
     public static void main(String[] args) throws FileNotFoundException {
         ArrayList<String> students = new ArrayList<>();
